@@ -30,7 +30,7 @@ function FaqPage() {
           ))
         )}
       </div>
-      <Link to="/contact" className="mt-10 inline-flex rounded-full bg-ink px-6 py-3 text-sm font-semibold text-lime">
+      <Link to="/contact" className="mt-10 inline-flex rounded-full bg-lime px-6 py-3 text-sm font-semibold text-ink">
         {t("askUs")}
       </Link>
     </div>

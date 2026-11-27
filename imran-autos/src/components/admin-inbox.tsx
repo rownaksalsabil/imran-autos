@@ -46,7 +46,7 @@ function InboxItem<T extends InboxRow>({
         <div className="flex flex-wrap gap-2">
           {row.phone && (
             <>
-              <a href={telLink(row.phone)} className="flex items-center gap-1 rounded-full bg-ink px-3 py-1.5 text-xs font-semibold text-lime">
+              <a href={telLink(row.phone)} className="flex items-center gap-1 rounded-full bg-lime px-3 py-1.5 text-xs font-semibold text-ink">
                 <Phone className="h-3.5 w-3.5" /> {row.phone}
               </a>
               <a
@@ -91,7 +91,7 @@ function InboxItem<T extends InboxRow>({
               setBusy(false);
             }
           }}
-          className="rounded-full bg-ink px-5 py-2 text-sm font-semibold text-lime disabled:opacity-40"
+          className="rounded-full bg-lime px-5 py-2 text-sm font-semibold text-ink disabled:opacity-40"
         >
           Save
         </button>
@@ -140,7 +140,7 @@ export function Inbox<T extends InboxRow>({
             key={s}
             type="button"
             onClick={() => setFilter(s)}
-            className={`rounded-full px-4 py-2 text-xs font-semibold uppercase ${filter === s ? "bg-ink text-lime" : "border border-border bg-card"}`}
+            className={`rounded-full px-4 py-2 text-xs font-semibold uppercase ${filter === s ? "bg-lime text-ink" : "border border-border bg-card"}`}
           >
             {s} ({s === "all" ? data.length : s === "open" ? data.filter((r) => !closed.has(r.status)).length : data.filter((r) => r.status === s).length})
           </button>

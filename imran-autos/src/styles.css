@@ -34,6 +34,7 @@
   --color-ink: var(--ink);
   --color-lime: var(--lime);
   --color-cream: var(--cream);
+  --color-gold-2: var(--gold-2);
 
   --font-display: "Bebas Neue", "Hind Siliguri", "Impact", sans-serif;
   --font-sans: "Inter", "Hind Siliguri", ui-sans-serif, system-ui, sans-serif;
@@ -42,29 +43,31 @@
 :root {
   --radius: 0.75rem;
 
-  --cream: oklch(0.985 0.02 95);
-  --ink: oklch(0.15 0.01 250);
-  --lime: oklch(0.9 0.18 125);
+  /* Black & gold, taken from the Imran Autos logo */
+  --cream: oklch(0.95 0.02 85);
+  --ink: oklch(0.17 0.005 80);      /* raised black panels */
+  --lime: oklch(0.8 0.115 82);      /* brand gold (token kept as "lime") */
+  --gold-2: oklch(0.66 0.11 70);    /* darker gold for gradients */
 
-  --background: oklch(0.985 0.02 95);
-  --foreground: oklch(0.15 0.01 250);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.15 0.01 250);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.15 0.01 250);
-  --primary: oklch(0.15 0.01 250);
-  --primary-foreground: oklch(0.9 0.18 125);
-  --secondary: oklch(0.94 0.02 95);
-  --secondary-foreground: oklch(0.15 0.01 250);
-  --muted: oklch(0.94 0.02 95);
-  --muted-foreground: oklch(0.45 0.02 250);
-  --accent: oklch(0.9 0.18 125);
-  --accent-foreground: oklch(0.15 0.01 250);
-  --destructive: oklch(0.6 0.22 25);
+  --background: oklch(0.12 0.004 80);
+  --foreground: oklch(0.95 0.02 85);
+  --card: oklch(0.16 0.005 80);
+  --card-foreground: oklch(0.95 0.02 85);
+  --popover: oklch(0.16 0.005 80);
+  --popover-foreground: oklch(0.95 0.02 85);
+  --primary: oklch(0.8 0.115 82);
+  --primary-foreground: oklch(0.12 0.004 80);
+  --secondary: oklch(0.2 0.005 80);
+  --secondary-foreground: oklch(0.95 0.02 85);
+  --muted: oklch(0.21 0.006 80);
+  --muted-foreground: oklch(0.72 0.02 85);
+  --accent: oklch(0.8 0.115 82);
+  --accent-foreground: oklch(0.12 0.004 80);
+  --destructive: oklch(0.62 0.2 25);
   --destructive-foreground: oklch(0.985 0 0);
-  --border: oklch(0.88 0.01 90);
-  --input: oklch(0.88 0.01 90);
-  --ring: oklch(0.15 0.01 250);
+  --border: oklch(1 0 0 / 0.1);
+  --input: oklch(1 0 0 / 0.14);
+  --ring: oklch(0.8 0.115 82);
 }
 
 @layer base {
@@ -73,6 +76,7 @@
   }
   html {
     scroll-behavior: smooth;
+    color-scheme: dark;
   }
   body {
     background-color: var(--color-background);
@@ -109,7 +113,65 @@
 
 @utility grid-bg {
   background-image:
-    linear-gradient(to right, oklch(1 0 0 / 0.06) 1px, transparent 1px),
-    linear-gradient(to bottom, oklch(1 0 0 / 0.06) 1px, transparent 1px);
+    linear-gradient(to right, oklch(0.8 0.115 82 / 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, oklch(0.8 0.115 82 / 0.06) 1px, transparent 1px);
   background-size: 48px 48px;
+}
+
+/* ---------- black & gold extras ---------- */
+@utility text-gold {
+  background: linear-gradient(100deg, oklch(0.9 0.08 90), var(--lime) 35%, var(--gold-2) 60%, oklch(0.88 0.09 88));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+@utility bg-gold {
+  background: linear-gradient(120deg, oklch(0.88 0.09 88), var(--lime) 40%, var(--gold-2));
+}
+@utility gold-line {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--lime), transparent);
+}
+@utility glow {
+  box-shadow: 0 0 0 1px oklch(0.8 0.115 82 / 0.25), 0 20px 60px -20px oklch(0.8 0.115 82 / 0.35);
+}
+@utility outline-text {
+  color: transparent;
+  -webkit-text-stroke: 1px oklch(0.8 0.115 82 / 0.35);
+}
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-12px); }
+}
+@utility float {
+  animation: float 6s ease-in-out infinite;
+}
+@keyframes shine {
+  from { background-position: 200% 0; }
+  to { background-position: -200% 0; }
+}
+@utility shine {
+  background-size: 200% 100%;
+  animation: shine 6s linear infinite;
+}
+@keyframes scroll-dot {
+  0% { transform: translateY(0); opacity: 1; }
+  100% { transform: translateY(14px); opacity: 0; }
+}
+@utility scroll-dot {
+  animation: scroll-dot 1.6s ease-out infinite;
+}
+/* scroll reveal (see components/reveal.tsx) */
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.8s ease, transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .reveal { opacity: 1; transform: none; transition: none; }
+  .float, .shine, .marquee-track, .scroll-dot { animation: none; }
 }

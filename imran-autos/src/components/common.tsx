@@ -53,7 +53,7 @@ export function SocialLinks({ s, className = "" }: { s: Settings; className?: st
           rel="noreferrer"
           aria-label={label}
           title={label}
-          className="grid h-9 w-9 place-items-center rounded-full border border-current/20 transition-colors hover:bg-lime hover:text-ink"
+          className="grid h-10 w-10 place-items-center rounded-full border border-lime/30 text-lime transition-all hover:-translate-y-0.5 hover:bg-lime hover:text-ink"
         >
           <Icon className="h-4 w-4" />
         </a>
@@ -64,10 +64,10 @@ export function SocialLinks({ s, className = "" }: { s: Settings; className?: st
 
 // ------------------------------------------------------------------ products
 const STATUS_STYLE: Record<ProductStatus, string> = {
-  in_stock: "bg-lime text-ink",
-  new_arrival: "bg-ink text-lime",
-  coming_soon: "bg-amber-300 text-ink",
-  out_of_stock: "bg-muted text-muted-foreground line-through decoration-1",
+  in_stock: "bg-emerald-400 text-ink",
+  new_arrival: "bg-lime text-ink",
+  coming_soon: "border border-lime/60 bg-ink/80 text-lime backdrop-blur",
+  out_of_stock: "bg-muted text-muted-foreground",
 };
 
 export function StatusBadge({ status, className = "" }: { status: ProductStatus; className?: string }) {
@@ -96,41 +96,46 @@ export function ProductImage({ p, className = "" }: { p: Product; className?: st
   if (p.images[0]) {
     return <img src={p.images[0]} alt={p.name_en} loading="lazy" className={`h-full w-full object-cover ${className}`} />;
   }
+  // no photo yet: the gold logo emblem on black
   return (
-    <span className="font-display text-4xl uppercase text-ink/20">{p.category}</span>
+    <span className="flex flex-col items-center gap-3 opacity-60">
+      <img src="/logo-mark.png" alt="" className="w-28" />
+      <span className="font-display text-xl uppercase tracking-widest text-lime/70">{p.category}</span>
+    </span>
   );
 }
 
 export function ProductCard({ p }: { p: Product }) {
   const { pick, t } = useLang();
   return (
-    <article className="group flex flex-col rounded-3xl border border-border bg-card p-4 transition-all hover:-translate-y-1 hover:shadow-xl">
+    <article className="group relative flex flex-col overflow-hidden rounded-3xl border border-border bg-card transition-all duration-500 hover:-translate-y-1 hover:border-lime/40 hover:shadow-[0_30px_60px_-30px_oklch(0.8_0.115_82/0.45)]">
       <Link
         to="/products/$id"
         params={{ id: p.id }}
-        className="relative grid aspect-[4/3] place-items-center overflow-hidden rounded-2xl bg-linear-to-br from-muted to-ink/10"
+        className="relative grid aspect-[4/3] place-items-center overflow-hidden bg-[radial-gradient(ellipse_at_center,oklch(0.22_0.02_80),oklch(0.13_0.004_80))]"
       >
-        <StatusBadge status={p.status} className="absolute left-3 top-3 z-10" />
-        <ProductImage p={p} className="transition-transform duration-500 group-hover:scale-105" />
+        <StatusBadge status={p.status} className="absolute left-4 top-4 z-10" />
+        <ProductImage p={p} className="transition-transform duration-700 group-hover:scale-110" />
+        <span className="absolute inset-x-0 bottom-0 h-1/3 bg-linear-to-t from-card to-transparent" />
       </Link>
-      <div className="mt-4 flex-1">
-        <div className="text-[11px] font-semibold uppercase tracking-widest text-muted-foreground">{p.category}</div>
-        <h3 className="mt-1 font-display text-2xl">
-          <Link to="/products/$id" params={{ id: p.id }}>
+      <div className="flex flex-1 flex-col p-5 pt-3">
+        <div className="text-[11px] font-semibold uppercase tracking-[0.2em] text-lime/80">{p.category}</div>
+        <h3 className="mt-1 font-display text-3xl tracking-wide">
+          <Link to="/products/$id" params={{ id: p.id }} className="transition-colors group-hover:text-lime">
             {pick(p, "name")}
           </Link>
         </h3>
         {pick(p, "short") && <p className="mt-1 line-clamp-2 text-sm text-muted-foreground">{pick(p, "short")}</p>}
-      </div>
-      <div className="mt-4 flex items-center justify-between gap-2">
-        <Price p={p} className="font-display text-xl" />
-        <Link
-          to="/products/$id"
-          params={{ id: p.id }}
-          className="rounded-full bg-ink px-4 py-2 text-xs font-semibold text-lime transition-transform hover:scale-105"
-        >
-          {t("details")}
-        </Link>
+        <div className="mt-auto flex items-center justify-between gap-2 pt-5">
+          <Price p={p} className="font-display text-2xl text-gold" />
+          <Link
+            to="/products/$id"
+            params={{ id: p.id }}
+            className="rounded-full border border-lime/50 px-4 py-2 text-xs font-semibold text-lime transition-colors hover:bg-lime hover:text-ink"
+          >
+            {t("details")} →
+          </Link>
+        </div>
       </div>
     </article>
   );
@@ -158,7 +163,7 @@ export function VideoEmbed({ url, title }: { url: string; title?: string }) {
   const e = videoEmbed(url);
   if (!e) {
     return (
-      <a href={url} target="_blank" rel="noreferrer" className="block rounded-2xl bg-ink p-6 text-lime underline">
+      <a href={url} target="_blank" rel="noreferrer" className="block rounded-2xl bg-lime p-6 text-ink underline">
         {title || url}
       </a>
     );
@@ -203,11 +208,33 @@ export function FacebookFeed({ pageUrl, height = 560 }: { pageUrl: string; heigh
 // ------------------------------------------------------------------ page bits
 export function PageHeader({ eyebrow, title, children }: { eyebrow?: string; title: ReactNode; children?: ReactNode }) {
   return (
-    <header className="max-w-3xl">
-      {eyebrow && <div className="text-xs font-semibold uppercase tracking-widest text-muted-foreground">{eyebrow}</div>}
-      <h1 className="mt-2 font-display text-5xl leading-none sm:text-7xl">{title}</h1>
+    <header className="fade-up max-w-3xl">
+      {eyebrow && (
+        <div className="flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.3em] text-lime">
+          <span className="h-px w-10 bg-lime" /> {eyebrow}
+        </div>
+      )}
+      <h1 className="mt-3 font-display text-6xl leading-none tracking-wide sm:text-8xl">{title}</h1>
       {children && <div className="mt-4 text-muted-foreground">{children}</div>}
     </header>
+  );
+}
+
+/** Section heading in the portfolio style: big outlined number + gold label. */
+export function SectionTitle({ n, label, title, action }: { n: string; label: string; title: ReactNode; action?: ReactNode }) {
+  return (
+    <div className="mb-10 flex flex-wrap items-end justify-between gap-4">
+      <div className="relative">
+        <span aria-hidden className="outline-text pointer-events-none absolute -left-1 -top-10 font-display text-[7rem] leading-none sm:-top-14 sm:text-[9rem]">
+          {n}
+        </span>
+        <div className="relative flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.3em] text-lime">
+          <span className="h-px w-10 bg-lime" /> {label}
+        </div>
+        <h2 className="relative mt-3 font-display text-5xl tracking-wide sm:text-6xl">{title}</h2>
+      </div>
+      {action}
+    </div>
   );
 }
 
@@ -215,7 +242,7 @@ export function SetupNotice() {
   const { t } = useLang();
   if (isConfigured) return null;
   return (
-    <div className="mb-6 rounded-2xl border border-amber-400 bg-amber-50 p-4 text-sm text-amber-900">{t("setupNeeded")}</div>
+    <div className="mb-6 rounded-2xl border border-amber-400/60 bg-amber-400/10 p-4 text-sm text-amber-200">{t("setupNeeded")}</div>
   );
 }
 
@@ -232,7 +259,7 @@ export function Stars({ n }: { n: number }) {
 export function Loading() {
   return (
     <div className="grid place-items-center py-16">
-      <span className="h-6 w-6 animate-spin rounded-full border-2 border-ink/20 border-t-ink" />
+      <span className="h-6 w-6 animate-spin rounded-full border-2 border-lime/20 border-t-lime" />
     </div>
   );
 }
@@ -249,7 +276,7 @@ export function RequireLogin({ children }: { children: ReactNode }) {
         <Link
           to="/login"
           search={{ next: typeof window !== "undefined" ? window.location.pathname + window.location.search : "/" }}
-          className="mt-5 inline-flex rounded-full bg-ink px-6 py-3 text-sm font-semibold text-lime"
+          className="mt-5 inline-flex rounded-full bg-lime px-6 py-3 text-sm font-semibold text-ink"
         >
           {t("login")} / {t("signup")}
         </Link>
@@ -261,7 +288,7 @@ export function RequireLogin({ children }: { children: ReactNode }) {
 
 // ------------------------------------------------------------------ form fields
 const inputCls =
-  "mt-2 w-full rounded-2xl border border-border bg-background px-4 py-3 text-sm outline-none transition-all focus:border-ink focus:ring-2 focus:ring-ink/10";
+  "mt-2 w-full rounded-2xl border border-border bg-background px-4 py-3 text-sm outline-none transition-all focus:border-lime focus:ring-2 focus:ring-lime/20";
 
 export function Field({ label, children, full }: { label: string; children: ReactNode; full?: boolean }) {
   return (
@@ -289,9 +316,9 @@ export function SubmitButton({ busy, children }: { busy?: boolean; children: Rea
     <button
       type="submit"
       disabled={busy}
-      className="inline-flex items-center justify-center gap-2 rounded-full bg-ink px-8 py-3.5 text-sm font-semibold text-lime transition-transform hover:scale-105 disabled:opacity-60 disabled:hover:scale-100"
+      className="inline-flex items-center justify-center gap-2 rounded-full bg-lime px-8 py-3.5 text-sm font-semibold text-ink transition-transform hover:scale-105 disabled:opacity-60 disabled:hover:scale-100"
     >
-      {busy && <span className="h-3 w-3 animate-spin rounded-full border-2 border-lime/40 border-t-lime" />}
+      {busy && <span className="h-3 w-3 animate-spin rounded-full border-2 border-ink/30 border-t-ink" />}
       {children}
     </button>
   );

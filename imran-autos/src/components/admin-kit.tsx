@@ -80,7 +80,7 @@ function ImagesUpload({ value, onChange, folder }: { value: string[]; onChange: 
         {value.map((src, i) => (
           <div key={src} className="relative">
             <img src={src} alt="" className="h-24 w-32 rounded-xl border border-border object-cover" />
-            {i === 0 && <span className="absolute bottom-1 left-1 rounded bg-ink px-1.5 text-[10px] font-semibold text-lime">MAIN</span>}
+            {i === 0 && <span className="absolute bottom-1 left-1 rounded bg-lime px-1.5 text-[10px] font-semibold text-ink">MAIN</span>}
             <div className="absolute -right-2 -top-2 flex gap-1">
               <button type="button" onClick={() => move(i, -1)} className="grid h-6 w-6 place-items-center rounded-full bg-ink text-white"><ArrowUp className="h-3 w-3 -rotate-90" /></button>
               <button type="button" onClick={() => onChange(value.filter((_, k) => k !== i))} className="grid h-6 w-6 place-items-center rounded-full bg-red-600 text-white"><X className="h-3 w-3" /></button>
@@ -204,7 +204,7 @@ export function RowForm({
           case "checkbox":
             return (
               <label key={f.name} className="flex items-center gap-3 rounded-2xl border border-border p-4 text-sm font-semibold">
-                <input type="checkbox" className="h-5 w-5 accent-ink" checked={Boolean(v)} onChange={(e) => set(f.name, e.target.checked)} />
+                <input type="checkbox" className="h-5 w-5 accent-lime" checked={Boolean(v)} onChange={(e) => set(f.name, e.target.checked)} />
                 <span>{f.label}{f.help && <span className="block text-xs font-normal text-muted-foreground">{f.help}</span>}</span>
               </label>
             );
@@ -290,7 +290,7 @@ export function ContentManager<T extends Row>({
       <div className="flex flex-wrap items-center justify-between gap-3">
         <h1 className="font-display text-5xl">{title}</h1>
         {!editing && (
-          <button type="button" onClick={() => setEditing({ ...blank })} className="flex items-center gap-2 rounded-full bg-ink px-5 py-3 text-sm font-semibold text-lime">
+          <button type="button" onClick={() => setEditing({ ...blank })} className="flex items-center gap-2 rounded-full bg-lime px-5 py-3 text-sm font-semibold text-ink">
             <Plus className="h-4 w-4" /> Add new
           </button>
         )}

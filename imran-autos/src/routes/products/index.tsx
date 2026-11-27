@@ -7,6 +7,7 @@ import { useLang } from "@/lib/i18n";
 import type { ProductStatus } from "@/lib/types";
 
 export const Route = createFileRoute("/products/")({
+  validateSearch: (s: Record<string, unknown>) => ({ cat: typeof s.cat === "string" ? s.cat : undefined }),
   head: () => ({ meta: [{ title: "Products — Imran Autos" }] }),
   component: ProductsPage,
 });
@@ -16,9 +17,10 @@ const STATUSES: ProductStatus[] = ["in_stock", "new_arrival", "coming_soon", "ou
 function ProductsPage() {
   const { t, pick } = useLang();
   const { data: products = [], isLoading } = useProducts();
+  const search = Route.useSearch();
   const [q, setQ] = useState("");
   const [status, setStatus] = useState<ProductStatus | "all">("all");
-  const [cat, setCat] = useState("all");
+  const [cat, setCat] = useState(search.cat ?? "all");
 
   const categories = useMemo(() => Array.from(new Set(products.map((p) => p.category))).sort(), [products]);
   const shown = products.filter((p) => {
@@ -32,12 +34,12 @@ function ProductsPage() {
   });
 
   const chip = (active: boolean) =>
-    `rounded-full px-4 py-2 text-sm font-semibold transition-colors ${active ? "bg-ink text-lime" : "border border-border bg-card hover:bg-muted"}`;
+    `rounded-full px-4 py-2 text-sm font-semibold transition-colors ${active ? "bg-lime text-ink" : "border border-border bg-card hover:border-lime/40 hover:text-lime"}`;
 
   return (
     <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6">
       <SetupNotice />
-      <PageHeader eyebrow="Imran Autos" title={t("products")} />
+      <PageHeader eyebrow="ATV · UTV · Go-Kart · Golf Cart" title={t("products")} />
 
       <div className="mt-8 flex flex-col gap-4">
         <div className="relative max-w-md">
@@ -46,7 +48,7 @@ function ProductsPage() {
             value={q}
             onChange={(e) => setQ(e.target.value)}
             placeholder={t("search")}
-            className="w-full rounded-full border border-border bg-card py-3 pl-11 pr-4 text-sm outline-none focus:border-ink"
+            className="w-full rounded-full border border-border bg-card py-3 pl-11 pr-4 text-sm outline-none focus:border-lime"
           />
         </div>
         <div className="flex flex-wrap gap-2">

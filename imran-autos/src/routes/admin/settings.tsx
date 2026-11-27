@@ -58,7 +58,7 @@ function AdminSettings() {
 
       {card("Brand", <>
         {text("business_name", "Shop name")}
-        <div />
+        {text("owner_name", "Owner / proprietor name (shown on the business card)")}
         <Field label="Logo" full><ImageUpload value={s.logo_url} onChange={(u) => setS({ ...s, logo_url: u })} folder="brand" /></Field>
         <Field label="Big photo on the home page (optional — otherwise the first featured product's photo)" full>
           <ImageUpload value={s.hero_image_url} onChange={(u) => setS({ ...s, hero_image_url: u })} folder="brand" />

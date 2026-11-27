@@ -20,7 +20,7 @@ function ContactPage() {
   const [busy, setBusy] = useState(false);
   const [sent, setSent] = useState(false);
 
-  const row = "flex items-start gap-3 rounded-2xl border border-border bg-card p-4 hover:bg-muted";
+  const row = "flex items-start gap-3 rounded-2xl border border-border bg-card p-4 transition-colors hover:border-lime/40 [&>svg]:text-lime";
 
   return (
     <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6">
@@ -64,7 +64,7 @@ function ContactPage() {
             <SocialLinks s={s} />
           </div>
         </div>
-        <MapEmbed query={s.map_query} className="min-h-[420px]" />
+        <MapEmbed query={s.map_query} className="min-h-[420px] grayscale-[0.4] invert-[0.88] hue-rotate-180" />
       </div>
 
       <div className="mt-12 max-w-3xl">

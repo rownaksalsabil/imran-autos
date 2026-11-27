@@ -28,7 +28,7 @@ function LoginPage() {
 
   const bn = lang === "bn";
   const tab = (m: typeof mode) =>
-    `flex-1 rounded-full py-2 text-sm font-semibold ${mode === m ? "bg-ink text-lime" : "text-muted-foreground"}`;
+    `flex-1 rounded-full py-2 text-sm font-semibold ${mode === m ? "bg-lime text-ink" : "text-muted-foreground"}`;
 
   return (
     <div className="mx-auto max-w-md px-4 py-16">

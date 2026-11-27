@@ -29,8 +29,8 @@ function AccountPage() {
 
 function StatusPill({ s }: { s: string }) {
   const color =
-    s === "new" ? "bg-amber-200" : s === "cancelled" || s === "closed" ? "bg-muted" : "bg-lime";
-  return <span className={`rounded-full px-2.5 py-0.5 text-xs font-semibold uppercase text-ink ${color}`}>{s}</span>;
+    s === "new" ? "bg-amber-200 text-ink" : s === "cancelled" || s === "closed" ? "bg-muted text-muted-foreground" : "bg-lime text-ink";
+  return <span className={`rounded-full px-2.5 py-0.5 text-xs font-semibold uppercase ${color}`}>{s}</span>;
 }
 
 function Item({ title, sub, status, reply }: { title: string; sub: string; status: string; reply: string | null }) {

@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as AccountRouteImport } from './routes/account'
+import { Route as AdminRouteRouteImport } from './routes/admin/route'
 import { Route as BookingRouteImport } from './routes/booking'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as FaqRouteImport } from './routes/faq'
@@ -19,21 +20,20 @@ import { Route as LoginRouteImport } from './routes/login'
 import { Route as OrderRouteImport } from './routes/order'
 import { Route as ReviewsRouteImport } from './routes/reviews'
 import { Route as VideosRouteImport } from './routes/videos'
-import { Route as AdminRouteRouteImport } from './routes/admin/route'
-import { Route as ProductsIndexRouteImport } from './routes/products/index'
-import { Route as ProductsIdRouteImport } from './routes/products/$id'
-import { Route as BlogIndexRouteImport } from './routes/blog/index'
-import { Route as BlogIdRouteImport } from './routes/blog/$id'
 import { Route as AdminIndexRouteImport } from './routes/admin/index'
-import { Route as AdminProductsRouteImport } from './routes/admin/products'
-import { Route as AdminOrdersRouteImport } from './routes/admin/orders'
 import { Route as AdminBookingsRouteImport } from './routes/admin/bookings'
-import { Route as AdminMessagesRouteImport } from './routes/admin/messages'
-import { Route as AdminPostsRouteImport } from './routes/admin/posts'
-import { Route as AdminVideosRouteImport } from './routes/admin/videos'
 import { Route as AdminFaqsRouteImport } from './routes/admin/faqs'
+import { Route as AdminMessagesRouteImport } from './routes/admin/messages'
+import { Route as AdminOrdersRouteImport } from './routes/admin/orders'
+import { Route as AdminPostsRouteImport } from './routes/admin/posts'
+import { Route as AdminProductsRouteImport } from './routes/admin/products'
 import { Route as AdminReviewsRouteImport } from './routes/admin/reviews'
 import { Route as AdminSettingsRouteImport } from './routes/admin/settings'
+import { Route as AdminVideosRouteImport } from './routes/admin/videos'
+import { Route as BlogIndexRouteImport } from './routes/blog/index'
+import { Route as BlogIdRouteImport } from './routes/blog/$id'
+import { Route as ProductsIndexRouteImport } from './routes/products/index'
+import { Route as ProductsIdRouteImport } from './routes/products/$id'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -48,6 +48,11 @@ const AboutRoute = AboutRouteImport.update({
 const AccountRoute = AccountRouteImport.update({
   id: '/account',
   path: '/account',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdminRouteRoute = AdminRouteRouteImport.update({
+  id: '/admin',
+  path: '/admin',
   getParentRoute: () => rootRouteImport,
 } as any)
 const BookingRoute = BookingRouteImport.update({
@@ -85,44 +90,9 @@ const VideosRoute = VideosRouteImport.update({
   path: '/videos',
   getParentRoute: () => rootRouteImport,
 } as any)
-const AdminRouteRoute = AdminRouteRouteImport.update({
-  id: '/admin',
-  path: '/admin',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ProductsIndexRoute = ProductsIndexRouteImport.update({
-  id: '/products/',
-  path: '/products/',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ProductsIdRoute = ProductsIdRouteImport.update({
-  id: '/products/$id',
-  path: '/products/$id',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const BlogIndexRoute = BlogIndexRouteImport.update({
-  id: '/blog/',
-  path: '/blog/',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const BlogIdRoute = BlogIdRouteImport.update({
-  id: '/blog/$id',
-  path: '/blog/$id',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const AdminIndexRoute = AdminIndexRouteImport.update({
   id: '/',
   path: '/',
-  getParentRoute: () => AdminRouteRoute,
-} as any)
-const AdminProductsRoute = AdminProductsRouteImport.update({
-  id: '/products',
-  path: '/products',
-  getParentRoute: () => AdminRouteRoute,
-} as any)
-const AdminOrdersRoute = AdminOrdersRouteImport.update({
-  id: '/orders',
-  path: '/orders',
   getParentRoute: () => AdminRouteRoute,
 } as any)
 const AdminBookingsRoute = AdminBookingsRouteImport.update({
@@ -130,9 +100,19 @@ const AdminBookingsRoute = AdminBookingsRouteImport.update({
   path: '/bookings',
   getParentRoute: () => AdminRouteRoute,
 } as any)
+const AdminFaqsRoute = AdminFaqsRouteImport.update({
+  id: '/faqs',
+  path: '/faqs',
+  getParentRoute: () => AdminRouteRoute,
+} as any)
 const AdminMessagesRoute = AdminMessagesRouteImport.update({
   id: '/messages',
   path: '/messages',
+  getParentRoute: () => AdminRouteRoute,
+} as any)
+const AdminOrdersRoute = AdminOrdersRouteImport.update({
+  id: '/orders',
+  path: '/orders',
   getParentRoute: () => AdminRouteRoute,
 } as any)
 const AdminPostsRoute = AdminPostsRouteImport.update({
@@ -140,14 +120,9 @@ const AdminPostsRoute = AdminPostsRouteImport.update({
   path: '/posts',
   getParentRoute: () => AdminRouteRoute,
 } as any)
-const AdminVideosRoute = AdminVideosRouteImport.update({
-  id: '/videos',
-  path: '/videos',
-  getParentRoute: () => AdminRouteRoute,
-} as any)
-const AdminFaqsRoute = AdminFaqsRouteImport.update({
-  id: '/faqs',
-  path: '/faqs',
+const AdminProductsRoute = AdminProductsRouteImport.update({
+  id: '/products',
+  path: '/products',
   getParentRoute: () => AdminRouteRoute,
 } as any)
 const AdminReviewsRoute = AdminReviewsRouteImport.update({
@@ -160,9 +135,35 @@ const AdminSettingsRoute = AdminSettingsRouteImport.update({
   path: '/settings',
   getParentRoute: () => AdminRouteRoute,
 } as any)
+const AdminVideosRoute = AdminVideosRouteImport.update({
+  id: '/videos',
+  path: '/videos',
+  getParentRoute: () => AdminRouteRoute,
+} as any)
+const BlogIndexRoute = BlogIndexRouteImport.update({
+  id: '/blog/',
+  path: '/blog/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BlogIdRoute = BlogIdRouteImport.update({
+  id: '/blog/$id',
+  path: '/blog/$id',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ProductsIndexRoute = ProductsIndexRouteImport.update({
+  id: '/products/',
+  path: '/products/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ProductsIdRoute = ProductsIdRouteImport.update({
+  id: '/products/$id',
+  path: '/products/$id',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/admin': typeof AdminRouteRouteWithChildren
   '/about': typeof AboutRoute
   '/account': typeof AccountRoute
   '/booking': typeof BookingRoute
@@ -172,21 +173,20 @@ export interface FileRoutesByFullPath {
   '/order': typeof OrderRoute
   '/reviews': typeof ReviewsRoute
   '/videos': typeof VideosRoute
-  '/admin': typeof AdminRouteRoute
-  '/products/': typeof ProductsIndexRoute
-  '/products/$id': typeof ProductsIdRoute
-  '/blog/': typeof BlogIndexRoute
-  '/blog/$id': typeof BlogIdRoute
-  '/admin/': typeof AdminIndexRoute
-  '/admin/products': typeof AdminProductsRoute
-  '/admin/orders': typeof AdminOrdersRoute
   '/admin/bookings': typeof AdminBookingsRoute
-  '/admin/messages': typeof AdminMessagesRoute
-  '/admin/posts': typeof AdminPostsRoute
-  '/admin/videos': typeof AdminVideosRoute
   '/admin/faqs': typeof AdminFaqsRoute
+  '/admin/messages': typeof AdminMessagesRoute
+  '/admin/orders': typeof AdminOrdersRoute
+  '/admin/posts': typeof AdminPostsRoute
+  '/admin/products': typeof AdminProductsRoute
   '/admin/reviews': typeof AdminReviewsRoute
   '/admin/settings': typeof AdminSettingsRoute
+  '/admin/videos': typeof AdminVideosRoute
+  '/blog/$id': typeof BlogIdRoute
+  '/products/$id': typeof ProductsIdRoute
+  '/admin/': typeof AdminIndexRoute
+  '/blog/': typeof BlogIndexRoute
+  '/products/': typeof ProductsIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -199,24 +199,25 @@ export interface FileRoutesByTo {
   '/order': typeof OrderRoute
   '/reviews': typeof ReviewsRoute
   '/videos': typeof VideosRoute
-  '/products': typeof ProductsIndexRoute
-  '/products/$id': typeof ProductsIdRoute
-  '/blog': typeof BlogIndexRoute
-  '/blog/$id': typeof BlogIdRoute
-  '/admin': typeof AdminIndexRoute
-  '/admin/products': typeof AdminProductsRoute
-  '/admin/orders': typeof AdminOrdersRoute
   '/admin/bookings': typeof AdminBookingsRoute
-  '/admin/messages': typeof AdminMessagesRoute
-  '/admin/posts': typeof AdminPostsRoute
-  '/admin/videos': typeof AdminVideosRoute
   '/admin/faqs': typeof AdminFaqsRoute
+  '/admin/messages': typeof AdminMessagesRoute
+  '/admin/orders': typeof AdminOrdersRoute
+  '/admin/posts': typeof AdminPostsRoute
+  '/admin/products': typeof AdminProductsRoute
   '/admin/reviews': typeof AdminReviewsRoute
   '/admin/settings': typeof AdminSettingsRoute
+  '/admin/videos': typeof AdminVideosRoute
+  '/blog/$id': typeof BlogIdRoute
+  '/products/$id': typeof ProductsIdRoute
+  '/admin': typeof AdminIndexRoute
+  '/blog': typeof BlogIndexRoute
+  '/products': typeof ProductsIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/admin': typeof AdminRouteRouteWithChildren
   '/about': typeof AboutRoute
   '/account': typeof AccountRoute
   '/booking': typeof BookingRoute
@@ -226,32 +227,107 @@ export interface FileRoutesById {
   '/order': typeof OrderRoute
   '/reviews': typeof ReviewsRoute
   '/videos': typeof VideosRoute
-  '/admin': typeof AdminRouteRoute
-  '/products/': typeof ProductsIndexRoute
-  '/products/$id': typeof ProductsIdRoute
-  '/blog/': typeof BlogIndexRoute
-  '/blog/$id': typeof BlogIdRoute
-  '/admin/': typeof AdminIndexRoute
-  '/admin/products': typeof AdminProductsRoute
-  '/admin/orders': typeof AdminOrdersRoute
   '/admin/bookings': typeof AdminBookingsRoute
-  '/admin/messages': typeof AdminMessagesRoute
-  '/admin/posts': typeof AdminPostsRoute
-  '/admin/videos': typeof AdminVideosRoute
   '/admin/faqs': typeof AdminFaqsRoute
+  '/admin/messages': typeof AdminMessagesRoute
+  '/admin/orders': typeof AdminOrdersRoute
+  '/admin/posts': typeof AdminPostsRoute
+  '/admin/products': typeof AdminProductsRoute
   '/admin/reviews': typeof AdminReviewsRoute
   '/admin/settings': typeof AdminSettingsRoute
+  '/admin/videos': typeof AdminVideosRoute
+  '/blog/$id': typeof BlogIdRoute
+  '/products/$id': typeof ProductsIdRoute
+  '/admin/': typeof AdminIndexRoute
+  '/blog/': typeof BlogIndexRoute
+  '/products/': typeof ProductsIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/about' | '/account' | '/booking' | '/contact' | '/faq' | '/login' | '/order' | '/reviews' | '/videos' | '/admin' | '/products/' | '/products/$id' | '/blog/' | '/blog/$id' | '/admin/' | '/admin/products' | '/admin/orders' | '/admin/bookings' | '/admin/messages' | '/admin/posts' | '/admin/videos' | '/admin/faqs' | '/admin/reviews' | '/admin/settings'
+  fullPaths:
+    | '/'
+    | '/admin'
+    | '/about'
+    | '/account'
+    | '/booking'
+    | '/contact'
+    | '/faq'
+    | '/login'
+    | '/order'
+    | '/reviews'
+    | '/videos'
+    | '/admin/bookings'
+    | '/admin/faqs'
+    | '/admin/messages'
+    | '/admin/orders'
+    | '/admin/posts'
+    | '/admin/products'
+    | '/admin/reviews'
+    | '/admin/settings'
+    | '/admin/videos'
+    | '/blog/$id'
+    | '/products/$id'
+    | '/admin/'
+    | '/blog/'
+    | '/products/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/about' | '/account' | '/booking' | '/contact' | '/faq' | '/login' | '/order' | '/reviews' | '/videos' | '/products' | '/products/$id' | '/blog' | '/blog/$id' | '/admin' | '/admin/products' | '/admin/orders' | '/admin/bookings' | '/admin/messages' | '/admin/posts' | '/admin/videos' | '/admin/faqs' | '/admin/reviews' | '/admin/settings'
-  id: '__root__' | '/' | '/about' | '/account' | '/booking' | '/contact' | '/faq' | '/login' | '/order' | '/reviews' | '/videos' | '/admin' | '/products/' | '/products/$id' | '/blog/' | '/blog/$id' | '/admin/' | '/admin/products' | '/admin/orders' | '/admin/bookings' | '/admin/messages' | '/admin/posts' | '/admin/videos' | '/admin/faqs' | '/admin/reviews' | '/admin/settings'
+  to:
+    | '/'
+    | '/about'
+    | '/account'
+    | '/booking'
+    | '/contact'
+    | '/faq'
+    | '/login'
+    | '/order'
+    | '/reviews'
+    | '/videos'
+    | '/admin/bookings'
+    | '/admin/faqs'
+    | '/admin/messages'
+    | '/admin/orders'
+    | '/admin/posts'
+    | '/admin/products'
+    | '/admin/reviews'
+    | '/admin/settings'
+    | '/admin/videos'
+    | '/blog/$id'
+    | '/products/$id'
+    | '/admin'
+    | '/blog'
+    | '/products'
+  id:
+    | '__root__'
+    | '/'
+    | '/admin'
+    | '/about'
+    | '/account'
+    | '/booking'
+    | '/contact'
+    | '/faq'
+    | '/login'
+    | '/order'
+    | '/reviews'
+    | '/videos'
+    | '/admin/bookings'
+    | '/admin/faqs'
+    | '/admin/messages'
+    | '/admin/orders'
+    | '/admin/posts'
+    | '/admin/products'
+    | '/admin/reviews'
+    | '/admin/settings'
+    | '/admin/videos'
+    | '/blog/$id'
+    | '/products/$id'
+    | '/admin/'
+    | '/blog/'
+    | '/products/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AdminRouteRoute: typeof AdminRouteRouteWithChildren
   AboutRoute: typeof AboutRoute
   AccountRoute: typeof AccountRoute
   BookingRoute: typeof BookingRoute
@@ -261,11 +337,10 @@ export interface RootRouteChildren {
   OrderRoute: typeof OrderRoute
   ReviewsRoute: typeof ReviewsRoute
   VideosRoute: typeof VideosRoute
-  AdminRouteRoute: typeof AdminRouteRouteWithChildren
-  ProductsIndexRoute: typeof ProductsIndexRoute
+  BlogIdRoute: typeof BlogIdRoute
   ProductsIdRoute: typeof ProductsIdRoute
   BlogIndexRoute: typeof BlogIndexRoute
-  BlogIdRoute: typeof BlogIdRoute
+  ProductsIndexRoute: typeof ProductsIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -289,6 +364,13 @@ declare module '@tanstack/react-router' {
       path: '/account'
       fullPath: '/account'
       preLoaderRoute: typeof AccountRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/admin': {
+      id: '/admin'
+      path: '/admin'
+      fullPath: '/admin'
+      preLoaderRoute: typeof AdminRouteRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/booking': {
@@ -340,60 +422,11 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof VideosRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/admin': {
-      id: '/admin'
-      path: '/admin'
-      fullPath: '/admin'
-      preLoaderRoute: typeof AdminRouteRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/products/': {
-      id: '/products/'
-      path: '/products/'
-      fullPath: '/products/'
-      preLoaderRoute: typeof ProductsIndexRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/products/$id': {
-      id: '/products/$id'
-      path: '/products/$id'
-      fullPath: '/products/$id'
-      preLoaderRoute: typeof ProductsIdRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/blog/': {
-      id: '/blog/'
-      path: '/blog/'
-      fullPath: '/blog/'
-      preLoaderRoute: typeof BlogIndexRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/blog/$id': {
-      id: '/blog/$id'
-      path: '/blog/$id'
-      fullPath: '/blog/$id'
-      preLoaderRoute: typeof BlogIdRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/admin/': {
       id: '/admin/'
       path: '/'
       fullPath: '/admin/'
       preLoaderRoute: typeof AdminIndexRouteImport
-      parentRoute: typeof AdminRouteRoute
-    }
-    '/admin/products': {
-      id: '/admin/products'
-      path: '/products'
-      fullPath: '/admin/products'
-      preLoaderRoute: typeof AdminProductsRouteImport
-      parentRoute: typeof AdminRouteRoute
-    }
-    '/admin/orders': {
-      id: '/admin/orders'
-      path: '/orders'
-      fullPath: '/admin/orders'
-      preLoaderRoute: typeof AdminOrdersRouteImport
       parentRoute: typeof AdminRouteRoute
     }
     '/admin/bookings': {
@@ -403,11 +436,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AdminBookingsRouteImport
       parentRoute: typeof AdminRouteRoute
     }
+    '/admin/faqs': {
+      id: '/admin/faqs'
+      path: '/faqs'
+      fullPath: '/admin/faqs'
+      preLoaderRoute: typeof AdminFaqsRouteImport
+      parentRoute: typeof AdminRouteRoute
+    }
     '/admin/messages': {
       id: '/admin/messages'
       path: '/messages'
       fullPath: '/admin/messages'
       preLoaderRoute: typeof AdminMessagesRouteImport
+      parentRoute: typeof AdminRouteRoute
+    }
+    '/admin/orders': {
+      id: '/admin/orders'
+      path: '/orders'
+      fullPath: '/admin/orders'
+      preLoaderRoute: typeof AdminOrdersRouteImport
       parentRoute: typeof AdminRouteRoute
     }
     '/admin/posts': {
@@ -417,18 +464,11 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AdminPostsRouteImport
       parentRoute: typeof AdminRouteRoute
     }
-    '/admin/videos': {
-      id: '/admin/videos'
-      path: '/videos'
-      fullPath: '/admin/videos'
-      preLoaderRoute: typeof AdminVideosRouteImport
-      parentRoute: typeof AdminRouteRoute
-    }
-    '/admin/faqs': {
-      id: '/admin/faqs'
-      path: '/faqs'
-      fullPath: '/admin/faqs'
-      preLoaderRoute: typeof AdminFaqsRouteImport
+    '/admin/products': {
+      id: '/admin/products'
+      path: '/products'
+      fullPath: '/admin/products'
+      preLoaderRoute: typeof AdminProductsRouteImport
       parentRoute: typeof AdminRouteRoute
     }
     '/admin/reviews': {
@@ -445,37 +485,77 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AdminSettingsRouteImport
       parentRoute: typeof AdminRouteRoute
     }
+    '/admin/videos': {
+      id: '/admin/videos'
+      path: '/videos'
+      fullPath: '/admin/videos'
+      preLoaderRoute: typeof AdminVideosRouteImport
+      parentRoute: typeof AdminRouteRoute
+    }
+    '/blog/': {
+      id: '/blog/'
+      path: '/blog'
+      fullPath: '/blog/'
+      preLoaderRoute: typeof BlogIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/blog/$id': {
+      id: '/blog/$id'
+      path: '/blog/$id'
+      fullPath: '/blog/$id'
+      preLoaderRoute: typeof BlogIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/products/': {
+      id: '/products/'
+      path: '/products'
+      fullPath: '/products/'
+      preLoaderRoute: typeof ProductsIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/products/$id': {
+      id: '/products/$id'
+      path: '/products/$id'
+      fullPath: '/products/$id'
+      preLoaderRoute: typeof ProductsIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 interface AdminRouteRouteChildren {
-  AdminIndexRoute: typeof AdminIndexRoute
-  AdminProductsRoute: typeof AdminProductsRoute
-  AdminOrdersRoute: typeof AdminOrdersRoute
   AdminBookingsRoute: typeof AdminBookingsRoute
-  AdminMessagesRoute: typeof AdminMessagesRoute
-  AdminPostsRoute: typeof AdminPostsRoute
-  AdminVideosRoute: typeof AdminVideosRoute
   AdminFaqsRoute: typeof AdminFaqsRoute
+  AdminMessagesRoute: typeof AdminMessagesRoute
+  AdminOrdersRoute: typeof AdminOrdersRoute
+  AdminPostsRoute: typeof AdminPostsRoute
+  AdminProductsRoute: typeof AdminProductsRoute
   AdminReviewsRoute: typeof AdminReviewsRoute
   AdminSettingsRoute: typeof AdminSettingsRoute
+  AdminVideosRoute: typeof AdminVideosRoute
+  AdminIndexRoute: typeof AdminIndexRoute
 }
+
 const AdminRouteRouteChildren: AdminRouteRouteChildren = {
-  AdminIndexRoute: AdminIndexRoute,
-  AdminProductsRoute: AdminProductsRoute,
-  AdminOrdersRoute: AdminOrdersRoute,
   AdminBookingsRoute: AdminBookingsRoute,
-  AdminMessagesRoute: AdminMessagesRoute,
-  AdminPostsRoute: AdminPostsRoute,
-  AdminVideosRoute: AdminVideosRoute,
   AdminFaqsRoute: AdminFaqsRoute,
+  AdminMessagesRoute: AdminMessagesRoute,
+  AdminOrdersRoute: AdminOrdersRoute,
+  AdminPostsRoute: AdminPostsRoute,
+  AdminProductsRoute: AdminProductsRoute,
   AdminReviewsRoute: AdminReviewsRoute,
   AdminSettingsRoute: AdminSettingsRoute,
+  AdminVideosRoute: AdminVideosRoute,
+  AdminIndexRoute: AdminIndexRoute,
 }
-const AdminRouteRouteWithChildren = AdminRouteRoute._addFileChildren(AdminRouteRouteChildren)
+
+const AdminRouteRouteWithChildren = AdminRouteRoute._addFileChildren(
+  AdminRouteRouteChildren,
+)
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AdminRouteRoute: AdminRouteRouteWithChildren,
   AboutRoute: AboutRoute,
   AccountRoute: AccountRoute,
   BookingRoute: BookingRoute,
@@ -485,12 +565,21 @@ const rootRouteChildren: RootRouteChildren = {
   OrderRoute: OrderRoute,
   ReviewsRoute: ReviewsRoute,
   VideosRoute: VideosRoute,
-  AdminRouteRoute: AdminRouteRouteWithChildren,
-  ProductsIndexRoute: ProductsIndexRoute,
+  BlogIdRoute: BlogIdRoute,
   ProductsIdRoute: ProductsIdRoute,
   BlogIndexRoute: BlogIndexRoute,
-  BlogIdRoute: BlogIdRoute,
+  ProductsIndexRoute: ProductsIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
   ._addFileTypes<FileRouteTypes>()
+
+import type { getRouter } from './router.tsx'
+import type { startInstance } from './start.ts'
+declare module '@tanstack/react-start' {
+  interface Register {
+    ssr: true
+    router: Awaited<ReturnType<typeof getRouter>>
+    config: Awaited<ReturnType<typeof startInstance.getOptions>>
+  }
+}

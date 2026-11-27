@@ -20,11 +20,11 @@ import { LangProvider } from "../lib/i18n";
 function NotFoundComponent() {
   return (
     <div className="flex min-h-[70vh] flex-col items-center justify-center px-4 text-center">
-      <span className="font-display text-[8rem] leading-none text-ink">404</span>
+      <span className="font-display text-[8rem] leading-none text-gold">404</span>
       <h2 className="mt-2 text-2xl font-semibold">Page not found</h2>
       <Link
         to="/"
-        className="mt-6 inline-flex items-center rounded-full bg-ink px-5 py-2.5 text-sm font-semibold text-lime transition-transform hover:scale-105"
+        className="mt-6 inline-flex items-center rounded-full bg-lime px-5 py-2.5 text-sm font-semibold text-ink transition-transform hover:scale-105"
       >
         Back home
       </Link>
@@ -45,7 +45,7 @@ function ErrorComponent({ error, reset }: { error: Error; reset: () => void }) {
             router.invalidate();
             reset();
           }}
-          className="inline-flex items-center rounded-full bg-ink px-5 py-2.5 text-sm font-semibold text-lime"
+          className="inline-flex items-center rounded-full bg-lime px-5 py-2.5 text-sm font-semibold text-ink"
         >
           Try again
         </button>
@@ -71,11 +71,13 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { property: "og:title", content: "Imran Autos — ATV Quad Bike BD" },
       { property: "og:description", content: "ATV quad bikes, UTVs, go-karts and electric vehicles in Dhaka, Bangladesh." },
       { property: "og:type", content: "website" },
+      { property: "og:image", content: "/logo-full.jpg" },
+      { name: "theme-color", content: "#12110f" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
     links: [
       { rel: "stylesheet", href: appCss },
-      { rel: "icon", href: "/favicon.svg", type: "image/svg+xml" },
+      { rel: "icon", href: "/favicon.png", type: "image/png" }, { rel: "apple-touch-icon", href: "/favicon.png" },
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
       {

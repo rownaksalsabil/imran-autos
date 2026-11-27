@@ -49,7 +49,7 @@ function ProductPage() {
                   key={src}
                   type="button"
                   onClick={() => setImg(i)}
-                  className={`h-20 w-24 shrink-0 overflow-hidden rounded-xl border-2 ${i === img ? "border-ink" : "border-transparent"}`}
+                  className={`h-20 w-24 shrink-0 overflow-hidden rounded-xl border-2 ${i === img ? "border-lime" : "border-transparent"}`}
                 >
                   <img src={src} alt="" className="h-full w-full object-cover" />
                 </button>
@@ -70,7 +70,7 @@ function ProductPage() {
               <Link
                 to="/order"
                 search={{ product: p.id }}
-                className="inline-flex items-center gap-2 rounded-full bg-ink px-6 py-3.5 text-sm font-semibold text-lime transition-transform hover:scale-105"
+                className="inline-flex items-center gap-2 rounded-full bg-lime px-6 py-3.5 text-sm font-semibold text-ink transition-transform hover:scale-105"
               >
                 <ShoppingBag className="h-4 w-4" /> {t("orderNow")}
               </Link>
@@ -78,7 +78,7 @@ function ProductPage() {
             <Link
               to="/booking"
               search={{ product: p.id }}
-              className="inline-flex items-center gap-2 rounded-full border border-ink px-6 py-3.5 text-sm font-semibold"
+              className="inline-flex items-center gap-2 rounded-full border border-lime/60 text-lime px-6 py-3.5 text-sm font-semibold"
             >
               <CalendarCheck className="h-4 w-4" /> {t("bookVisit")}
             </Link>

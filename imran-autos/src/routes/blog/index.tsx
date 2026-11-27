@@ -13,7 +13,7 @@ function BlogPage() {
   const { t, pick } = useLang();
   const [kind, setKind] = useState<"news" | "blog" | undefined>();
   const { data: posts = [], isLoading } = usePosts(kind);
-  const chip = (a: boolean) => `rounded-full px-4 py-2 text-sm font-semibold ${a ? "bg-ink text-lime" : "border border-border bg-card"}`;
+  const chip = (a: boolean) => `rounded-full px-4 py-2 text-sm font-semibold ${a ? "bg-lime text-ink" : "border border-border bg-card"}`;
   return (
     <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6">
       <PageHeader eyebrow="Imran Autos" title={t("news")} />

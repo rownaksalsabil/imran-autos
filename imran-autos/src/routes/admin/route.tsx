@@ -37,7 +37,7 @@ function AdminLayout() {
     return (
       <Gate>
         Please log in with the admin account.
-        <Link to="/login" search={{ next: "/admin" }} className="mt-4 block rounded-full bg-ink px-6 py-3 font-semibold text-lime">Log in</Link>
+        <Link to="/login" search={{ next: "/admin" }} className="mt-4 block rounded-full bg-lime px-6 py-3 font-semibold text-ink">Log in</Link>
       </Gate>
     );
   if (!isAdmin)
@@ -78,7 +78,7 @@ function AdminLayout() {
   return (
     <div className="min-h-dvh lg:grid lg:grid-cols-[250px_1fr]">
       <aside className="hidden bg-ink p-4 text-cream lg:block">
-        <div className="mb-6 rounded-xl bg-cream p-2 text-ink"><Logo /></div>
+        <div className="mb-8 px-1"><Logo /></div>
         {nav}
       </aside>
       <div className="flex items-center justify-between bg-ink p-3 text-cream lg:hidden">
